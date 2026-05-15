@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: map-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: map_user
+      POSTGRES_PASSWORD: map_password
+      POSTGRES_DB: map_skeleton
+      TZ: Asia/Seoul
+      PGTZ: Asia/Seoul
+    ports:
+      - "5434:5432"
+    volumes:
+      - map_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U map_user -d map_skeleton"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  map_postgres_data:
+    name: map_postgres_data

@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  body {
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      'Apple SD Gothic Neo',
+      'Pretendard',
+      'Noto Sans KR',
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+  }
+}
+
+@layer utilities {
+  /*
+   * 카카오 맵 다크 모드: CSS filter
+   *  - 지도 컨테이너에 invert + hue-rotate
+   *  - 마커/InfoWindow는 역필터로 원본 색상 복원
+   * 출처: docs/adr/0005-kakao-map-integration.md
+   */
+  .kakao-map-dark {
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) saturate(0.85);
+    will-change: filter;
+  }
+
+  .kakao-map-dark img,
+  .kakao-map-dark .info-window {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
